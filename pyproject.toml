@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.uv]
+package = false
+
+[project]
+name = "agentic-ai-video-content-pipeline"
+version = "1.0.0"
+description = "Agentic AI Video Content Pipeline — Viral Reel Generator"
+requires-python = ">=3.12"
+
+dependencies = [
+    # Web framework
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+    "sse-starlette>=2.1.0",
+
+    # Pydantic / config
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+
+    # LangGraph + LangChain
+    "langgraph>=1.1.3",
+    "langchain>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-google-genai>=2.0.0",
+    "langchain-groq>=0.2.0",
+    "langsmith>=0.2.0",
+
+    # LiteLLM — multi-provider unified router
+    "litellm>=1.48.0",
+
+    # MCP (Model Context Protocol)
+    "fastmcp>=0.1.0",
+    "mcp>=1.3.0",
+
+    # Supabase
+    "supabase>=2.7.0",
+    "realtime>=2.0.0",
+
+    # Google APIs
+    "google-api-python-client>=2.140.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.2.0",
+
+    # Generation APIs
+    "replicate>=0.33.0",
+    "elevenlabs>=1.9.0",
+
+    # HTTP clients
+    "httpx>=0.27.0",
+    "aiohttp>=3.10.0",
+    "aiofiles>=24.1.0",
+
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "structlog>=24.4.0",
+    "tenacity>=9.0.0",
+    "asyncio-throttle>=1.0.2",
+    "pillow>=10.4.0",
+    "numpy>=2.0.0",
+
+    # Observability
+    "prometheus-fastapi-instrumentator>=7.0.0",
+    "opentelemetry-sdk>=1.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-mock>=3.14.0",
+    "httpx>=0.27.0",
+    "respx>=0.21.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
